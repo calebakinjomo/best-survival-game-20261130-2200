@@ -28,12 +28,13 @@ function createWolf(x, y, stalker) {
   };
 }
 
-/** A rabbit in the meadow. */
-function createRabbit(x, y) {
+/** A rabbit in the meadow. Angle comes from the caller so seeded spawns
+ *  stay deterministic; live play passes a random one. */
+function createRabbit(x, y, angle) {
   return {
     x, y, r: 10,
     hp: CONFIG.rabbitHealth,
-    angle: Math.random() * Math.PI * 2,
+    angle: angle === undefined ? Math.random() * Math.PI * 2 : angle,
     wanderT: 0,
     fleeT: 0,
     hopT: 0,

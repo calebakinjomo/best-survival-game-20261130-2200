@@ -44,11 +44,14 @@ function createGame(seed) {
     nightSpawnedDay: 0,
   };
   state.player = createPlayer();
+  // The opening rabbits are seeded, so a seed always opens the same meadow.
+  const rrng = makeRng(seed + 777);
   for (let i = 0; i < 4; i++) {
     const m = state.world.meadow;
     state.rabbits.push(createRabbit(
-      clamp(m.x + (Math.random() - 0.5) * 380, 100, CONFIG.worldWidth - 100),
-      clamp(m.y + (Math.random() - 0.5) * 240, 380, CONFIG.worldHeight - 100),
+      clamp(m.x + (rrng() - 0.5) * 380, 100, CONFIG.worldWidth - 100),
+      clamp(m.y + (rrng() - 0.5) * 240, 380, CONFIG.worldHeight - 100),
+      rrng() * Math.PI * 2,
     ));
   }
   return state;
